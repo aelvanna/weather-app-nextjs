@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import Image from "next/image";
+import appLogo from "../../public/assets/images/logo.svg";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const DMSansFont = localFont({
+  src: "../../public/assets/fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const BricolageGrotesqueFont = localFont({
+  src: "../../public/assets/fonts/Bricolage_Grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf",
 });
 
 export const metadata: Metadata = {
@@ -19,11 +19,30 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${DMSansFont.className} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <div className="page-header grid grid-cols-2 p-4">
+          <div className="logo-container">
+            <Image
+              src={appLogo}
+              alt="Weather App Logo"
+              className="w-full h-auto"
+            />
+          </div>
+          <div className="unit-dropdown text-sm justify-self-end self-center">
+            <label htmlFor="car-select">Units</label>
+            <select id="unit-selection"></select>
+          </div>
+          <div className="page-heading col-span-2 text-center py-10">
+            <h1
+              className={`${BricolageGrotesqueFont.className} text-6xl font-bold tracking-wide`}
+            >
+              How&apos;s the sky looking today?
+            </h1>
+          </div>
+        </div>
+        <main>{children}</main>
+      </body>
     </html>
   );
 }
