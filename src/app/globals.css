@@ -15,3 +15,11 @@ body {
   color: var(--foreground);
   font-size: 18px;
 }
+
+dt {
+  color: hsl(240, 6%, 70%);
+}
+
+dd {
+  font-size: 32px;
+}
