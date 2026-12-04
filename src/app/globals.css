@@ -23,3 +23,8 @@ dt {
 dd {
   font-size: 32px;
 }
+
+.min-temp,
+.max-temp {
+  font-size: 14px;
+}
